@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZENOS ANONYMOUS – Elite Cybersecurity Expert & Software Architect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <meta name="description" content="Zenos Anonymous — Elite cybersecurity expert and software architect. Securing the digital future.">
+  <style>
+    :root {
+      --primary: #00ffff;
+      --secondary: #ff00ff;
+      --accent: #00ff88;
+      --bg-deep: #000000;
+      --bg-dark: #0a0a0f;
+      --bg-card: rgba(15, 15, 25, 0.8);
+      --text-bright: #ffffff;
+      --text-muted: #b0b0c8;
+      --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3);
+      --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-deep);
+      font-family: 'Rajdhani', sans-serif;
+      color: var(--text-bright);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==================== ANIMATED BACKGROUND ==================== */
+    .bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      top: -200px;
+      left: -200px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+      bottom: -100px;
+      right: -100px;
+      animation-delay: -10s;
+    }
+
+    .orb-3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      animation-delay: -5s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(100px, -100px) scale(1.1); }
+      50% { transform: translate(-50px, 100px) scale(0.9); }
+      75% { transform: translate(-100px, -50px) scale(1.05); }
+    }
+
+    .grid-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(40px, 40px); }
+    }
+
+    /* ==================== CURTAIN ANIMATION ==================== */
+    #left-curtain, #right-curtain {
+      position: fixed;
+      top: 0;
+      width: 50%;
+      height: 100vh;
+      z-index: 3000;
+      transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    #left-curtain {
+      left: 0;
+      background: linear-gradient(90deg, #000 0%, rgba(0, 255, 255, 0.1) 100%);
+      box-shadow: inset -30px 0 60px rgba(0, 255, 255, 0.3);
+    }
+
+    #right-curtain {
+      right: 0;
+      background: linear-gradient(90deg, rgba(255, 0, 255, 0.1) 0%, #000 100%);
+      box-shadow: inset 30px 0 60px rgba(255, 0, 255, 0.3);
+    }
+
+    #overlayText {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      text-align: center;
+      z-index: 3500;
+      opacity: 1;
+      transition: opacity 1s ease 0.5s;
+      pointer-events: none;
+      letter-spacing: 8px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: var(--glow-cyan);
+      animation: textPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes textPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+
+    .stars-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2500;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%);
+      opacity: 1;
+      transition: opacity 1s ease;
+      pointer-events: none;
+    }
+
+    .curtains-open #left-curtain { transform: translateX(-100%); }
+    .curtains-open #right-curtain { transform: translateX(100%); }
+    .curtains-open #overlayText { opacity: 0; }
+    .curtains-open .stars-bg { opacity: 0; }
+
+    .particle {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 50%;
+      z-index: 2400;
+      pointer-events: none;
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-500px) translateX(var(--tx)) scale(0); opacity: 0; }
+    }
+
+    /* ==================== LAYOUT ==================== */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      position: relative;
+    }
+
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      transition: all 0.3s;
+    }
+
+    header.scrolled {
+      padding: 15px 0;
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 0 5px 30px rgba(0, 255, 255, 0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Audiowide', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 3px;
+      text-shadow: var(--glow-cyan);
+      position: relative;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+      animation: logoLine 2s ease-in-out infinite;
+    }
+
+    @keyframes logoLine {
+      0%, 100% { width: 100%; opacity: 1; }
+      50% { width: 50%; opacity: 0.5; }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      text-shadow: var(--glow-cyan);
+    }
+
+    .nav-links a:hover::before {
+      width: 100%;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 25px;
+    }
+
+    .social-icons a {
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--primary);
+      text-shadow: var(--glow-cyan);
+      transform: translateY(-5px) scale(1.2);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding-top: 100px;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-image-container {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary);
+      box-shadow: var(--glow-cyan), 0 0 60px rgba(0, 255, 255, 0.4);
+      animation: heroImageFloat 6s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes heroImageFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .hero-image-ring {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border: 2px solid var(--secondary);
+      border-radius: 50%;
+      animation: ringRotate 10s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes ringRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 12px 30px;
+      background: rgba(0, 255, 255, 0.1);
+      border: 2px solid var(--primary);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      box-shadow: var(--glow-cyan);
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: var(--glow-cyan); }
+      50% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.5); }
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 6rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleShine 3s ease-in-out infinite;
+      letter-spacing: 5px;
+    }
+
+    @keyframes titleShine {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.5); }
+    }
+
+    .hero-subtitle {
+      font-size: 1.8rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      line-height: 1.6;
+    }
+
+    .hero-subtitle span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 18px 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--bg-deep);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-primary:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0, 255, 255, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);
+    }
+
+    .btn-secondary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      transition: left 0.4s;
+      z-index: -1;
+    }
+
+    .btn-secondary:hover::before {
+      left: 0;
+    }
+
+    .btn-secondary:hover {
+      color: var(--bg-deep);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0, 255, 255, 0.4);
+    }
+
+    /* ==================== STATS SECTION ==================== */
+    #stats {
+      background: rgba(10, 10, 15, 0.5);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(0, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+      padding: 80px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 50px;
+      text-align: center;
+    }
+
+    .stat-item {
+      position: relative;
+      padding: 30px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.4s;
+    }
+
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: -1;
+    }
+
+    .stat-item:hover::before {
+      opacity: 1;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(0, 255, 255, 0.3);
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      text-shadow: var(--glow-cyan);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ==================== SECTION TITLE ==================== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: 8px 25px;
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid var(--primary);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .section-description {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ==================== EXPERTISE CAROUSEL ==================== */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 0;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 40px;
+      animation: scroll 30s linear infinite;
+    }
+
+    .carousel-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .expertise-card {
+      position: relative;
+      min-width: 400px;
+      padding: 50px 40px;
+      background: var(--bg-card);
+      border-radius: 25px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      transition: all 0.5s;
+      overflow: hidden;
+    }
+
+    .expertise-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+      transition: left 0.8s;
+    }
+
+    .expertise-card:hover::before {
+      left: 100%;
+    }
+
+    .expertise-card::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 25px;
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: -1;
+    }
+
+    .expertise-card:hover::after {
+      opacity: 1;
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 80px rgba(0, 255, 255, 0.4);
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      margin-bottom: 25px;
+      display: inline-block;
+      filter: drop-shadow(0 0 20px var(--primary));
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .card-description {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      padding: 8px 18px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .tag:hover {
+      background: var(--accent);
+      color: var(--bg-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+    }
+
+    /* ==================== PROJECTS GALLERY ==================== */
+    .projects-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 40px;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 25px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      transition: all 0.5s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 80px rgba(255, 0, 255, 0.4);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(255, 0, 255, 0.3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.1);
+    }
+
+    .project-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.8s;
+      z-index: 1;
+    }
+
+    .project-card:hover .project-image::before {
+      left: 100%;
+    }
+
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.8), rgba(255, 0, 255, 0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 2;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-overlay-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .project-content {
+      padding: 35px;
+    }
+
+    .project-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .project-description {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tech-badge {
+      padding: 6px 15px;
+      background: rgba(255, 0, 255, 0.1);
+      border: 1px solid var(--secondary);
+      border-radius: 15px;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* ==================== CERTIFICATIONS CAROUSEL ==================== */
+    .certs-carousel {
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0;
+    }
+
+    .certs-track {
+      display: flex;
+      gap: 30px;
+      animation: certScroll 40s linear infinite;
+    }
+
+    @keyframes certScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .cert-card {
+      min-width: 320px;
+      padding: 40px 30px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      text-align: center;
+      transition: all 0.4s;
+    }
+
+    .cert-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 60px rgba(0, 255, 255, 0.3);
+      border-color: var(--primary);
+    }
+
+    .cert-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px var(--accent));
+    }
+
+    .cert-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .cert-issuer {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+
+    .cert-date {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ==================== SKILLS GRID ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 25px;
+      margin-top: 60px;
+    }
+
+    .skill-item {
+      padding: 30px 20px;
+      background: var(--bg-card);
+      border-radius: 15px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      text-align: center;
+      transition: all 0.3s;
+      backdrop-filter: blur(20px);
+    }
+
+    .skill-item:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 40px rgba(0, 255, 255, 0.3);
+    }
+
+    .skill-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 15px var(--primary));
+    }
+
+    .skill-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: 1px;
+    }
+
+    /* ==================== TESTIMONIALS ==================== */
+    .testimonials-slider {
+      position: relative;
+      max-width: 900px;
+      margin: 60px auto;
+      overflow: hidden;
+    }
+
+    .testimonial {
+      padding: 50px;
+      background: var(--bg-card);
+      border-radius: 25px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      text-align: center;
+    }
+
+    .testimonial-quote {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .author-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .author-info h4 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .author-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==================== CONTACT ==================== */
+    #contact {
+      background: var(--bg-dark);
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .contact-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .contact-card {
+      padding: 40px 30px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      transition: all 0.4s;
+      text-decoration: none;
+      color: var(--text-bright);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0, 255, 255, 0.4);
+      border-color: var(--primary);
+    }
+
+    .contact-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 20px var(--primary));
+    }
+
+    .contact-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      padding: 50px 0;
+      text-align: center;
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ==================== GAMIFICATION ==================== */
+    #scoreDisplay {
+      position: fixed;
+      top: 100px;
+      right: 30px;
+      padding: 15px 30px;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 15px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      z-index: 2000;
+      box-shadow: var(--glow-cyan);
+      backdrop-filter: blur(20px);
+    }
+
+    .notification {
+      position: fixed;
+      top: 180px;
+      right: 30px;
+      padding: 15px 30px;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 15px;
+      color: var(--text-bright);
+      z-index: 2001;
+      animation: slideIn 0.5s ease-out;
+      box-shadow: 0 10px 40px rgba(0, 255, 136, 0.4);
+      backdrop-filter: blur(20px);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .combo-counter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: var(--glow-cyan);
+      z-index: 2500;
+      pointer-events: none;
+      animation: comboAnim 0.6s ease-out;
+    }
+
+    @keyframes comboAnim {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: confettiFall 3s ease-out forwards;
+      pointer-events: none;
+      z-index: 2400;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1024px) {
+      .hero-title { font-size: 4rem; }
+      .section-title { font-size: 2.5rem; }
+      .projects-gallery { grid-template-columns: 1fr; }
+      .expertise-card { min-width: 350px; }
+    }
+
+    @media (max-width: 768px) {
+      #overlayText { font-size: 2.5rem; }
+      .hero-title { font-size: 2.5rem; }
+      .hero-subtitle { font-size: 1.2rem; }
+      .nav-links { display: none; }
+      .section-title { font-size: 2rem; }
+      #scoreDisplay { top: 80px; right: 15px; padding: 10px 20px; font-size: 0.9rem; }
+      .expertise-card { min-width: 280px; }
+      .cert-card { min-width: 280px; }
+      .skills-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-container">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Curtain Animation -->
+  <div id="left-curtain"></div>
+  <div id="right-curtain"></div>
+  <div id="overlayText">ZENOS ANONYMOUS</div>
+  <div class="stars-bg"></div>
+
+  <!-- Score Display -->
+  <div id="scoreDisplay">SCORE: 0</div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Z3N0S</div>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="social-icons">
+          <a href="https://github.com/zenos" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/zenos" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://twitter.com/zenos" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-image-container">
+          <div class="hero-image-ring"></div>
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300ffff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ff00ff;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='250' height='250' fill='url(%23grad)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='80' fill='white' text-anchor='middle' dy='.3em'%3EZ%3C/text%3E%3C/svg%3E" alt="Zenos Avatar" class="hero-image">
+        </div>
+        <div class="hero-badge">Elite Cybersecurity Expert</div>
+        <h1 class="hero-title">ZENOS<br>ANONYMOUS</h1>
+        <p class="hero-subtitle">
+          <span>Senior Security Architect</span> | Freelancer | Entrepreneur<br>
+          Fortifying the Digital Frontier with Innovation & Precision
+        </p>
+        <div class="cta-group">
+          <a href="#contact" class="btn btn-primary">Let's Connect</a>
+          <a href="#expertise" class="btn btn-secondary">Explore Skills</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Vulnerabilities Found</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">99%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expertise Carousel Section -->
+    <section id="expertise">
+      <div class="section-header">
+        <div class="section-label">What I Do Best</div>
+        <h2 class="section-title">Core Expertise</h2>
+        <p class="section-description">
+          Mastering the intersection of security, architecture, and innovation to build resilient systems
+        </p>
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel-track">
+          <div class="expertise-card">
+            <div class="card-icon">🛡️</div>
+            <h3 class="card-title">Application Security</h3>
+            <p class="card-description">
+              Deep-dive security audits, penetration testing (OWASP Top 10), vulnerability analysis, 
+              and secure code review. Expert in identifying and exploiting critical security flaws.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Pentesting</span>
+              <span class="tag">OWASP</span>
+              <span class="tag">Bug Bounty</span>
+              <span class="tag">Security Audit</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">⚙️</div>
+            <h3 class="card-title">Software Engineering</h3>
+            <p class="card-description">
+              Building robust, scalable applications. Microservices architecture, RESTful/GraphQL APIs, 
+              advanced design patterns, and performance optimization.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Full-Stack</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">API Design</span>
+              <span class="tag">Clean Code</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">☁️</div>
+            <h3 class="card-title">DevSecOps & Cloud</h3>
+            <p class="card-description">
+              Integrating security into the development lifecycle. Secure CI/CD pipelines, 
+              containerization, Kubernetes orchestration, and multi-cloud deployment.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">AWS/Azure/GCP</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">🔍</div>
+            <h3 class="card-title">Red Team Operations</h3>
+            <p class="card-description">
+              Advanced attack simulations, malware analysis, reverse engineering, and exploit development. 
+              Adversarial methodologies to strengthen defensive postures.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Red Teaming</span>
+              <span class="tag">Exploit Dev</span>
+              <span class="tag">Malware Analysis</span>
+              <span class="tag">OSINT</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">🚀</div>
+            <h3 class="card-title">Tech Entrepreneurship</h3>
+            <p class="card-description">
+              Guiding startups and scale-ups through technical strategy and security implementation. 
+              From concept to production with security-by-design principles.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Product Strategy</span>
+              <span class="tag">MVP Development</span>
+              <span class="tag">Tech Leadership</span>
+              <span class="tag">Consulting</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">📱</div>
+            <h3 class="card-title">Mobile & IoT Security</h3>
+            <p class="card-description">
+              Securing mobile applications (iOS/Android) and IoT devices. Communication analysis, 
+              cryptography, and protection against reverse engineering attacks.
+            </p>
+            <div class="card-tags">
+              <span class="tag">iOS Security</span>
+              <span class="tag">Android</span>
+              <span class="tag">IoT</span>
+              <span class="tag">Cryptography</span>
+            </div>
+          </div>
+
+          <!-- Duplicate for infinite scroll -->
+          <div class="expertise-card">
+            <div class="card-icon">🛡️</div>
+            <h3 class="card-title">Application Security</h3>
+            <p class="card-description">
+              Deep-dive security audits, penetration testing (OWASP Top 10), vulnerability analysis, 
+              and secure code review. Expert in identifying and exploiting critical security flaws.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Pentesting</span>
+              <span class="tag">OWASP</span>
+              <span class="tag">Bug Bounty</span>
+              <span class="tag">Security Audit</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">⚙️</div>
+            <h3 class="card-title">Software Engineering</h3>
+            <p class="card-description">
+              Building robust, scalable applications. Microservices architecture, RESTful/GraphQL APIs, 
+              advanced design patterns, and performance optimization.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Full-Stack</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">API Design</span>
+              <span class="tag">Clean Code</span>
+            </div>
+          </div>
+
+          <div class="expertise-card">
+            <div class="card-icon">☁️</div>
+            <h3 class="card-title">DevSecOps & Cloud</h3>
+            <p class="card-description">
+              Integrating security into the development lifecycle. Secure CI/CD pipelines, 
+              containerization, Kubernetes orchestration, and multi-cloud deployment.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">AWS/Azure/GCP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Gallery Section -->
+    <section id="projects">
+      <div class="section-header">
+        <div class="section-label">Featured Work</div>
+        <h2 class="section-title">Selected Projects</h2>
+        <p class="section-description">
+          Showcasing innovative solutions that bridge security excellence with cutting-edge technology
+        </p>
+      </div>
+
+      <div class="projects-gallery">
+        <div class="project-card">
+          <div class="project-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300ffff;stop-opacity:0.6' /%3E%3Cstop offset='100%25' style='stop-color:%23ff00ff;stop-opacity:0.6' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g1)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='120' fill='white' text-anchor='middle' dy='.3em'%3E🔐%3C/text%3E%3C/svg%3E" alt="Security Platform">
+            <div class="project-overlay">
+              <div class="project-overlay-text">View Details</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Security Audit Platform</h3>
+            <p class="project-description">
+              Automated security audit platform for web and mobile applications. 
+              Integration with OWASP ZAP, Burp Suite, and custom tools.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Django</span>
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300ff88;stop-opacity:0.6' /%3E%3Cstop offset='100%25' style='stop-color:%2300ffff;stop-opacity:0.6' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g2)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='120' fill='white' text-anchor='middle' dy='.3em'%3E🌐%3C/text%3E%3C/svg%3E" alt="E-commerce Platform">
+            <div class="project-overlay">
+              <div class="project-overlay-text">View Details</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">E-commerce SaaS Platform</h3>
+            <p class="project-description">
+              Multi-tenant e-commerce solution with secure payments, inventory management, 
+              and advanced analytics. Scalable microservices architecture.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">MongoDB</span>
+              <span class="tech-badge">Kubernetes</span>
+              <span class="tech-badge">Stripe</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ff00ff;stop-opacity:0.6' /%3E%3Cstop offset='100%25' style='stop-color:%2300ffff;stop-opacity:0.6' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g3)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='120' fill='white' text-anchor='middle' dy='.3em'%3E🤖%3C/text%3E%3C/svg%3E" alt="AI Threat Detection">
+            <div class="project-overlay">
+              <div class="project-overlay-text">View Details</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">AI Threat Detection</h3>
+            <p class="project-description">
+              Machine learning-based anomaly detection system for real-time threat identification 
+              in network traffic and system logs.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">TensorFlow</span>
+              <span class="tech-badge">Elasticsearch</span>
+              <span class="tech-badge">Kafka</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300ffff;stop-opacity:0.6' /%3E%3Cstop offset='100%25' style='stop-color:%2300ff88;stop-opacity:0.6' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g4)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='120' fill='white' text-anchor='middle' dy='.3em'%3E📊%3C/text%3E%3C/svg%3E" alt="Vulnerability Management">
+            <div class="project-overlay">
+              <div class="project-overlay-text">View Details</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Vulnerability Management</h3>
+            <p class="project-description">
+              Centralized vulnerability management dashboard with tracking, automated prioritization, 
+              and integration with scanning tools.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Vue.js</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Redis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g5' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ff00ff;stop-opacity:0.6' /%3E%3Cstop offset='100%25' style='stop-color:%2300ff88;stop-opacity:0.6' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g5)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='120' fill='white' text-anchor='middle' dy='.3em'%3E🔒%3C/text%3E%3C/svg%3E" alt="Auth Framework">
+            <div class="project-overlay">
+              <div class="project-overlay-text">View Details</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Secure Auth Framework</h3>
+            <p class="project-description">
+              Multi-factor authentication framework with OAuth2, SAML, and biometric support. 
+              Deployed across multiple fintech companies.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Go</span>
+              <span class="tech-badge">gRPC</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">JWT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cdefs%3E%3ClinearGradient id='g6' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300ff88;stop-opacity:0.6' /%3E%3Cstop offset='100%25' style='stop-color:%23ff00ff;stop-opacity:0.6' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g6)'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='120' fill='white' text-anchor='middle' dy='.3em'%3E🛰️%3C/text%3E%3C/svg%3E" alt="IoT Gateway">
+            <div class="project-overlay">
+              <div class="project-overlay-text">View Details</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">IoT Security Gateway</h3>
+            <p class="project-description">
+              Security gateway for IoT devices with end-to-end encryption, certificate management, 
+              and communication monitoring.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Rust</span>
+              <span class="tech-badge">MQTT</span>
+              <span class="tech-badge">TLS</span>
+              <span class="tech-badge">EdgeX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Carousel -->
+    <section id="certifications">
+      <div class="section-header">
+        <div class="section-label">Credentials</div>
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-description">
+          Industry-recognized certifications validating expertise across security domains
+        </p>
+      </div>
+
+      <div class="certs-carousel">
+        <div class="certs-track">
+          <div class="cert-card">
+            <div class="cert-icon">🎓</div>
+            <h3 class="cert-name">OSCP</h3>
+            <p class="cert-issuer">Offensive Security</p>
+            <p class="cert-date">2022</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">🔐</div>
+            <h3 class="cert-name">CISSP</h3>
+            <p class="cert-issuer">ISC²</p>
+            <p class="cert-date">2021</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">☁️</div>
+            <h3 class="cert-name">AWS Security</h3>
+            <p class="cert-issuer">Amazon Web Services</p>
+            <p class="cert-date">2023</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">🛡️</div>
+            <h3 class="cert-name">CEH</h3>
+            <p class="cert-issuer">EC-Council</p>
+            <p class="cert-date">2020</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">⚡</div>
+            <h3 class="cert-name">GIAC GPEN</h3>
+            <p class="cert-issuer">SANS Institute</p>
+            <p class="cert-date">2023</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">🔒</div>
+            <h3 class="cert-name">CompTIA Security+</h3>
+            <p class="cert-issuer">CompTIA</p>
+            <p class="cert-date">2019</p>
+          </div>
+          <!-- Duplicate for infinite scroll -->
+          <div class="cert-card">
+            <div class="cert-icon">🎓</div>
+            <h3 class="cert-name">OSCP</h3>
+            <p class="cert-issuer">Offensive Security</p>
+            <p class="cert-date">2022</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">🔐</div>
+            <h3 class="cert-name">CISSP</h3>
+            <p class="cert-issuer">ISC²</p>
+            <p class="cert-date">2021</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">☁️</div>
+            <h3 class="cert-name">AWS Security</h3>
+            <p class="cert-issuer">Amazon Web Services</p>
+            <p class="cert-date">2023</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="section-label">Technical Arsenal</div>
+        <h2 class="section-title">Skills & Technologies</h2>
+        <p class="section-description">
+          Comprehensive toolkit spanning security, development, and infrastructure
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-name">Python</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">⚛️</div>
+          <div class="skill-name">React</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🟢</div>
+          <div class="skill-name">Node.js</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🦀</div>
+          <div class="skill-name">Rust</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🐹</div>
+          <div class="skill-name">Go</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🐳</div>
+          <div class="skill-name">Docker</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">☸️</div>
+          <div class="skill-name">Kubernetes</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">☁️</div>
+          <div class="skill-name">AWS</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🔷</div>
+          <div class="skill-name">Azure</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🔺</div>
+          <div class="skill-name">GCP</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">PostgreSQL</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🍃</div>
+          <div class="skill-name">MongoDB</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">⚡</div>
+          <div class="skill-name">Redis</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🔧</div>
+          <div class="skill-name">Burp Suite</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🎯</div>
+          <div class="skill-name">Metasploit</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon">🦈</div>
+          <div class="skill-name">Wireshark</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <div class="section-header">
+        <div class="section-label">Client Feedback</div>
+        <h2 class="section-title">Testimonials</h2>
+        <p class="section-description">
+          What clients say about working with me
+        </p>
+      </div>
+
+      <div class="testimonials-slider">
+        <div class="testimonial">
+          <p class="testimonial-quote">
+            "Zenos transformed our security posture completely. His expertise in penetration testing 
+            uncovered critical vulnerabilities we didn't know existed. Highly recommended!"
+          </p>
+          <div class="testimonial-author">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='30' fill='%2300ffff'/%3E%3Ctext x='50%25' y='50%25' font-family='Orbitron' font-size='24' fill='black' text-anchor='middle' dy='.3em'%3EJ%3C/text%3E%3C/svg%3E" alt="John" class="author-image">
+            <div class="author-info">
+              <h4>John Smith</h4>
+              <p>CTO, TechCorp Inc.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="contact-content">
+        <div class="section-header">
+          <div class="section-label">Get In Touch</div>
+          <h2 class="section-title">Let's Collaborate</h2>
+          <p class="section-description">
+            Have an ambitious project? Need a security audit or technical expertise? 
+            Let's discuss how I can help you achieve your goals.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:contact@zenos.security" class="contact-card">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-label">contact@zenos.security</div>
+          </a>
+          <a href="https://linkedin.com/in/zenos" target="_blank" class="contact-card">
+            <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+            <div class="contact-label">LinkedIn Profile</div>
+          </a>
+          <a href="https://github.com/zenos" target="_blank" class="contact-card">
+            <div class="contact-icon"><i class="fab fa-github"></i></div>
+            <div class="contact-label">GitHub Portfolio</div>
+          </a>
+          <a href="https://twitter.com/zenos" target="_blank" class="contact-card">
+            <div class="contact-icon"><i class="fab fa-twitter"></i></div>
+            <div class="contact-label">Twitter Updates</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Zenos Anonymous. All rights reserved. | Securing Tomorrow, Today 🔐</p>
+    </footer>
+  </div>
+
+  <script>
+    // ==================== CURTAIN ANIMATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.setProperty('--tx', (Math.random() - 0.5) * 300 + 'px');
+        particle.style.animation = `particleFloat ${3 + Math.random() * 3}s ease-out ${Math.random()}s infinite`;
+        document.body.appendChild(particle);
+      }
+
+      setTimeout(() => {
+        document.body.classList.add('curtains-open');
+        setTimeout(() => {
+          document.getElementById('left-curtain')?.remove();
+          document.getElementById('right-curtain')?.remove();
+          document.getElementById('overlayText')?.remove();
+          document.querySelector('.stars-bg')?.remove();
+          document.querySelectorAll('.particle').forEach(p => p.remove());
+        }, 2000);
+      }, 2500);
+    });
+
+    // ==================== HEADER SCROLL ====================
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 100) {
+        header?.classList.add('scrolled');
+      } else {
+        header?.classList.remove('scrolled');
+      }
+    });
+
+    // ==================== GAMIFICATION ====================
+    let playerScore = parseInt(localStorage.getItem('playerScore') || '0');
+    let comboCount = 0;
+    const scoreDisplay = document.getElementById('scoreDisplay');
+
+    if (scoreDisplay) scoreDisplay.textContent = `SCORE: ${playerScore}`;
+
+    function addScore(points) {
+      playerScore += points;
+      comboCount++;
+      localStorage.setItem('playerScore', playerScore);
+      if (scoreDisplay) scoreDisplay.textContent = `SCORE: ${playerScore}`;
+      
+      if (comboCount > 1) {
+        const combo = document.createElement('div');
+        combo.className = 'combo-counter';
+        combo.textContent = `${comboCount}x COMBO!`;
+        document.body.appendChild(combo);
+        setTimeout(() => combo.remove(), 600);
+      }
+      
+      clearTimeout(window.comboTimer);
+      window.comboTimer = setTimeout(() => comboCount = 0, 3000);
+    }
+
+    function showNotification(message) {
+      const notif = document.createElement('div');
+      notif.className = 'notification';
+      notif.textContent = message;
+      document.body.appendChild(notif);
+      setTimeout(() => {
+        notif.style.animation = 'slideIn 0.5s ease-out reverse';
+        setTimeout(() => notif.remove(), 500);
+      }, 3000);
+    }
+
+    function launchConfetti() {
+      const colors = ['#00ffff', '#ff00ff', '#00ff88'];
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-20px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+        addScore(5);
+      }
+    });
+
+    // Konami code
+    const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let konamiPos = 0;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === konami[konamiPos]) {
+        konamiPos++;
+        if (konamiPos === konami.length) {
+          showNotification('🎮 KONAMI CODE ACTIVATED!');
+          addScore(100);
+          launchConfetti();
+          konamiPos = 0;
+        }
+      } else {
+        konamiPos = 0;
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          addScore(3);
+        }
+      });
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        showNotification(playerScore > 0 ? `👋 Welcome back! Score: ${playerScore}` : '👋 Welcome to the future!');
+      }, 3000);
+    });
+
+    console.log('🚀 System initialized successfully');
+    console.log('💡 Try the Konami code: ↑ ↑ ↓ ↓ ← → ← → B A');
+  </script>
+</body>
+</html>
